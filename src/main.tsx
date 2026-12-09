@@ -12,6 +12,8 @@ const BlogPostPage     = lazy(() => import('./pages/BlogPost.tsx'));
 const NotFound         = lazy(() => import('./pages/NotFound.tsx'));
 const BarberPage       = lazy(() => import('./pages/Barber.tsx'));
 const BarberAkshatPage = lazy(() => import('./pages/BarberAkshat.tsx'));
+const BarberKvitoslavaPage = lazy(() => import('./pages/BarberKvitoslava.tsx'));
+const BarberCarolinaPage = lazy(() => import('./pages/BarberCarolina.tsx'));
 const TeamPage         = lazy(() => import('./pages/Team.tsx'));
 // Service pages
 const FadePage         = lazy(() => import('./pages/services/Fade.tsx'));
@@ -79,6 +81,8 @@ const AppWithScrollRestoration = () => (
         <Route path="/team" element={<TeamPage />} />
         <Route path="/barber" element={<BarberPage />} />
         <Route path="/barber/akshat" element={<BarberAkshatPage />} />
+        <Route path="/barber/kvitoslava" element={<BarberKvitoslavaPage />} />
+        <Route path="/barber/carolina" element={<BarberCarolinaPage />} />
         {/* Community / niche pages */}
         <Route path="/filipino-barber-auburn" element={<FilipinoBarberPage />} />
         <Route path="/barberia-auburn-wa" element={<BarberiaAuburnPage />} />

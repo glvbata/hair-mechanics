@@ -32,6 +32,8 @@ const ROUTES = [
   '/team',
   '/barber',
   '/barber/akshat',
+  '/barber/kvitoslava',
+  '/barber/carolina',
   '/filipino-barber-auburn',
   '/barberia-auburn-wa',
 ];

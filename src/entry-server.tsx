@@ -12,6 +12,8 @@ import BlogPage from './pages/Blog';
 import BlogPostPage from './pages/BlogPost';
 import BarberPage from './pages/Barber';
 import BarberAkshatPage from './pages/BarberAkshat';
+import BarberKvitoslavaPage from './pages/BarberKvitoslava';
+import BarberCarolinaPage from './pages/BarberCarolina';
 import TeamPage from './pages/Team';
 import FadePage from './pages/services/Fade';
 import BeardTrimPage from './pages/services/BeardTrim';
@@ -54,6 +56,8 @@ function ServerApp() {
         <Route path="/team" element={<TeamPage />} />
         <Route path="/barber" element={<BarberPage />} />
         <Route path="/barber/akshat" element={<BarberAkshatPage />} />
+        <Route path="/barber/kvitoslava" element={<BarberKvitoslavaPage />} />
+        <Route path="/barber/carolina" element={<BarberCarolinaPage />} />
         {/* Community / niche pages */}
         <Route path="/filipino-barber-auburn" element={<FilipinoBarberPage />} />
         <Route path="/barberia-auburn-wa" element={<BarberiaAuburnPage />} />
