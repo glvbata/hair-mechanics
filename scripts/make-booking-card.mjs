@@ -74,7 +74,7 @@ async function main() {
       <div class="qr"><img src="${qrDataUrl}" alt="Scan to book online at Hair Mechanics" /></div>
       <div class="copy">
         <h1>Skip the wait.<br/><span class="gold">Book your next cut.</span></h1>
-        <p>Scan with your phone camera to pick<br/>your stylist, service and time on Booksy.</p>
+        <p>Scan with your phone camera to pick<br/>a service and a time on Booksy.</p>
         <p class="url">or visit hairmechanics.net/book-online</p>
       </div>
     </div>

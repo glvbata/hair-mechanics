@@ -64,7 +64,7 @@ const BarberCarolinaPage = () => (
                 <Link to="/services/kids-cut" className="text-gold-500 hover:underline">kids' cuts</Link>.
               </p>
               <p>
-                Book online to grab a time, or walk in — Hair Mechanics is open 7 days a week.
+                Walk in any day — Hair Mechanics is open 7 days a week — or call ahead to check Carolina is in.
               </p>
             </div>
           </div>

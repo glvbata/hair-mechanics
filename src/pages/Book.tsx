@@ -40,7 +40,7 @@ const bookFAQSchema = {
       name: 'Can I book online at Hair Mechanics?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes. Book online through Booksy at ${BOOK_ONLINE_SHORT} — pick your stylist, service and time. Walk-ins are still welcome.`,
+        text: `Yes. Book online through Booksy at ${BOOK_ONLINE_SHORT} — pick a service and a time. Walk-ins are still welcome.`,
       },
     },
     {

@@ -62,7 +62,7 @@ const BarberKvitoslavaPage = () => (
                 describe it — Kvitoslava takes the time to understand what you're after before the first cut.
               </p>
               <p>
-                Book online to grab a time, or walk in — Hair Mechanics is open 7 days a week.
+                Walk in any day — Hair Mechanics is open 7 days a week — or call ahead to check Kvitoslava is in.
               </p>
             </div>
           </div>

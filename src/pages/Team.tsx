@@ -112,8 +112,8 @@ const TeamPage = () => (
 
     <BookOnline
       placement="team"
-      heading="Book With Your Stylist"
-      subtext="Choose your stylist, service and time on Booksy — or just walk in."
+      heading="Book Online"
+      subtext="Pick a service and a time on Booksy — or just walk in."
     />
   </PageLayout>
 );

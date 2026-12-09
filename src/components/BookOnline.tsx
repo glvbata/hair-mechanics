@@ -19,7 +19,7 @@ interface BookOnlineProps {
 const BookOnline = ({
   placement,
   heading = 'Book Online',
-  subtext = 'Pick your stylist, service and time on Booksy. Walk-ins still welcome.',
+  subtext = 'Pick a service and a time on Booksy. Walk-ins still welcome.',
   bg = 'bg-dark-800',
 }: BookOnlineProps) => (
   <section className={`py-12 ${bg}`}>

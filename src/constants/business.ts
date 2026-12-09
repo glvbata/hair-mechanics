@@ -35,7 +35,7 @@ export const HOURS = {
 
 // Google Business ratings — update quarterly from Google profile.
 export const RATING = 4.5;
-export const REVIEWS_COUNT = 83;
+export const REVIEWS_COUNT = 95; // checked on Google Maps 2026-12-09
 
 export const COORDS = { lat: 47.3190759, lng: -122.2289829 } as const;
 
