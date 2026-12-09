@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Online | Hair Mechanics</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Branded short link printed on the booking QR card. Logs the scan in GA4
+         (booking_click), then forwards to Booksy. A .html file (not a folder
+         index) so Netlify serves /book-online directly with no slash redirect.
+         The Booksy URL also lives in src/constants/business.ts — keep in sync. -->
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn" />
+    </noscript>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C82GRQVLDF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C82GRQVLDF');
+    </script>
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif;
+        background: #1A1A1A; color: #fff;
+        min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        padding: 24px; text-align: center;
+      }
+      .wrap { max-width: 380px; }
+      .logo { width: 72px; height: 72px; border-radius: 12px; margin: 0 auto 24px; display: block; }
+      h1 { font-size: 26px; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
+      .gold { color: #C99A22; }
+      p { color: #b8b8b8; font-size: 15px; line-height: 1.5; margin-top: 16px; }
+      .go {
+        display: inline-block; margin-top: 24px; background: #C99A22; color: #1A1A1A;
+        padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 16px;
+        text-decoration: none; letter-spacing: .5px;
+      }
+      .sending { margin-top: 18px; font-size: 13px; color: #777; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <img class="logo" src="/assets/Logo.png" alt="Hair Mechanics" />
+      <h1>Hair Mechanics<br /><span class="gold">Book Online</span></h1>
+      <p>Pick your stylist, service and time on Booksy.</p>
+
+      <a class="go" id="go" href="https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn">Book my appointment →</a>
+      <div class="sending">Taking you to Booksy…</div>
+    </div>
+
+    <script>
+      (function () {
+        var DEST = 'https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn';
+        // ?src=qr on the printed card; anything else (Instagram bio, texts) can
+        // tag itself the same way.
+        var src = new URLSearchParams(window.location.search).get('src') || 'direct';
+
+        gtag('event', 'booking_click', { method: 'booksy', source: src });
+
+        var jumped = false;
+        function jump() {
+          if (jumped) return;
+          jumped = true;
+          window.location.replace(DEST);
+        }
+
+        // Give the beacon a moment to leave, then go. Manual tap short-circuits it.
+        document.getElementById('go').addEventListener('click', function (e) {
+          e.preventDefault();
+          jump();
+        });
+        setTimeout(jump, 1200);
+      })();
+    </script>
+  </body>
+</html>

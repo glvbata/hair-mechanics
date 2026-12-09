@@ -1,8 +1,11 @@
 import { Phone, MapPin, Clock, Star, CheckCircle } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
-import { trackSMSClick, trackReviewClick, handleCall } from '../utils/analytics';
+import { trackSMSClick, trackReviewClick, trackBookOnlineClick, handleCall } from '../utils/analytics';
+import BookOnline from '../components/BookOnline';
 import {
   ADDRESS,
+  BOOK_ONLINE_SHORT,
+  BOOKING_URL,
   HOURS,
   PHONE_DISPLAY,
   PHONE_SMS,
@@ -29,7 +32,15 @@ const bookFAQSchema = {
       name: 'Do I need an appointment at Hair Mechanics?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `No appointment needed. Hair Mechanics is a walk-in barber shop open 7 days a week. Just show up — ${HOURS.weekday}, ${HOURS.weekend}.`,
+        text: `No appointment needed. Hair Mechanics takes walk-ins 7 days a week — ${HOURS.weekday}, ${HOURS.weekend}. To skip the wait, book a time online through Booksy.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I book online at Hair Mechanics?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes. Book online through Booksy at ${BOOK_ONLINE_SHORT} — pick your stylist, service and time. Walk-ins are still welcome.`,
       },
     },
     {
@@ -78,7 +89,7 @@ const bookFAQSchema = {
 const BookPage = () => {
   useSEO({
     title: `Book a Haircut | Hair Mechanics Barber Shop Auburn, WA | ${PHONE_DISPLAY}`,
-    description: `Book your haircut at Hair Mechanics, Auburn's top barber shop. Walk-ins welcome. Haircuts, fades, beard trims for men, women, and kids. Open 7 days. Call ${PHONE_DISPLAY}.`,
+    description: `Book online or walk in at Hair Mechanics, Auburn's top barber shop. Haircuts, fades, beard trims and color for men, women and kids. Open 7 days. ${PHONE_DISPLAY}.`,
     canonical: `${SITE_URL}/book`,
     schema: bookFAQSchema,
     schemaId: 'book-faq-schema',
@@ -134,12 +145,25 @@ const BookPage = () => {
               💬 Or text us to book
             </a>
           </div>
+          <div className="mt-2">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackBookOnlineClick('book_hero')}
+              className="inline-flex items-center text-gold-500 hover:text-gold-400 font-medium text-lg"
+            >
+              📅 Or book online
+            </a>
+          </div>
           <div className="mt-4 flex items-center justify-center text-gray-400 text-sm space-x-4">
             <span className="flex items-center"><Clock className="h-4 w-4 mr-1" /> Open 7 days a week</span>
             <span className="flex items-center"><MapPin className="h-4 w-4 mr-1" /> Auburn, WA</span>
           </div>
         </div>
       </section>
+
+      <BookOnline placement="book_page" />
 
       {/* Why Hair Mechanics - quick trust signals */}
       <section className="py-12 bg-dark-900">

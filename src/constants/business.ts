@@ -70,7 +70,20 @@ export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const BARBER_IDS = {
   glen: `${SITE_URL}/barber#person`,
   akshat: `${SITE_URL}/barber/akshat#person`,
+  kvitoslava: `${SITE_URL}/barber/kvitoslava#person`,
+  carolina: `${SITE_URL}/barber/carolina#person`,
 } as const;
+
+/**
+ * Online booking (Booksy).
+ *
+ * Site buttons link straight to Booksy. Printed QR codes point at the branded
+ * /book-online page instead (public/book-online.html), which logs the scan in
+ * GA4 and then forwards to Booksy — so a printed card never goes stale if the
+ * Booksy URL changes. Change the Booksy URL here AND in that file.
+ */
+export const BOOKING_URL = 'https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn';
+export const BOOK_ONLINE_SHORT = 'hairmechanics.net/book-online';
 
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/hairmechanics1997',
