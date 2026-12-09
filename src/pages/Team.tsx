@@ -23,8 +23,8 @@ const barbers = [
     specialties: ['Tapers', 'Skin Fades', 'Modern Styles'],
     image: '/assets/akshat.jpg',
     slug: '/barber/akshat',
-    aspect: 'aspect-[4/3]',
-    objectPosition: 'object-top',
+    aspect: 'aspect-[4/5]',
+    objectPosition: 'object-center',
   },
   {
     name: 'Kvitoslava',
