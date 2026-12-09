@@ -23,6 +23,7 @@ const ROUTES = [
   '/services/haircut',
   '/services/kids-cut',
   '/services/line-up',
+  '/services/womens-cut',
   '/auburn-barber',
   '/kent-barber',
   '/federal-way-barber',

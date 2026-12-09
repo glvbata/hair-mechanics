@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import HeroSection from '../components/HeroSection';
 import CTABand from '../components/CTABand';
@@ -55,7 +56,9 @@ const BarberKvitoslavaPage = () => (
 
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <p>
-                Originally from Moldova, Kvitoslava cuts both men's and women's hair at Hair Mechanics.
+                Originally from Moldova, Kvitoslava cuts both men's and{' '}
+                <Link to="/services/womens-cut" className="text-gold-500 hover:underline">women's hair</Link> at Hair
+                Mechanics.
               </p>
               <p>
                 Want a clean trim that keeps your length, or ready for a whole new look? Bring a photo or just

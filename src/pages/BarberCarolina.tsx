@@ -56,7 +56,9 @@ const BarberCarolinaPage = () => (
 
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <p>
-                Originally from Mexico, Carolina specializes in women's cuts and hair color — and cuts men's hair too.
+                Originally from Mexico, Carolina specializes in{' '}
+                <Link to="/services/womens-cut" className="text-gold-500 hover:underline">women's cuts</Link> and hair
+                color — and cuts men's hair too.
               </p>
               <p>
                 Patient and great with kids, Carolina makes a little one's haircut easy on everyone, kid and parent

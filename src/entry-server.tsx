@@ -20,6 +20,7 @@ import BeardTrimPage from './pages/services/BeardTrim';
 import HaircutPage from './pages/services/Haircut';
 import KidsCutPage from './pages/services/KidsCut';
 import LineUpPage from './pages/services/LineUp';
+import WomensCutPage from './pages/services/WomensCut';
 import AuburnPage from './pages/areas/Auburn';
 import KentPage from './pages/areas/Kent';
 import FederalWayPage from './pages/areas/FederalWay';
@@ -45,6 +46,7 @@ function ServerApp() {
         <Route path="/services/haircut" element={<HaircutPage />} />
         <Route path="/services/kids-cut" element={<KidsCutPage />} />
         <Route path="/services/line-up" element={<LineUpPage />} />
+        <Route path="/services/womens-cut" element={<WomensCutPage />} />
         {/* Area pages */}
         <Route path="/auburn-barber" element={<AuburnPage />} />
         <Route path="/kent-barber" element={<KentPage />} />

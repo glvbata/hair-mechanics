@@ -21,6 +21,7 @@ const BeardTrimPage    = lazy(() => import('./pages/services/BeardTrim.tsx'));
 const HaircutPage      = lazy(() => import('./pages/services/Haircut.tsx'));
 const KidsCutPage      = lazy(() => import('./pages/services/KidsCut.tsx'));
 const LineUpPage       = lazy(() => import('./pages/services/LineUp.tsx'));
+const WomensCutPage    = lazy(() => import('./pages/services/WomensCut.tsx'));
 // Area pages
 const AuburnPage       = lazy(() => import('./pages/areas/Auburn.tsx'));
 const KentPage         = lazy(() => import('./pages/areas/Kent.tsx'));
@@ -70,6 +71,7 @@ const AppWithScrollRestoration = () => (
         <Route path="/services/haircut" element={<HaircutPage />} />
         <Route path="/services/kids-cut" element={<KidsCutPage />} />
         <Route path="/services/line-up" element={<LineUpPage />} />
+        <Route path="/services/womens-cut" element={<WomensCutPage />} />
         {/* Area pages */}
         <Route path="/auburn-barber" element={<AuburnPage />} />
         <Route path="/kent-barber" element={<KentPage />} />

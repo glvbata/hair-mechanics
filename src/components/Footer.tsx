@@ -64,6 +64,7 @@ const Footer = () => {
               <li><Link to="/services/beard-trim" className="text-gray-400 hover:text-gold-500 transition-colors">Beard Trim</Link></li>
               <li><Link to="/services/kids-cut" className="text-gray-400 hover:text-gold-500 transition-colors">Kids Cuts</Link></li>
               <li><Link to="/services/line-up" className="text-gray-400 hover:text-gold-500 transition-colors">Line Up / Trim</Link></li>
+              <li><Link to="/services/womens-cut" className="text-gray-400 hover:text-gold-500 transition-colors">Women's Cuts</Link></li>
               <li><Link to="/filipino-barber-auburn" className="text-gray-400 hover:text-gold-500 transition-colors">Filipino Barber</Link></li>
               <li><Link to="/barberia-auburn-wa" className="text-gray-400 hover:text-gold-500 transition-colors">Barbería (Español)</Link></li>
               <li><Link to="/team" className="text-gray-400 hover:text-gold-500 transition-colors">Our Team</Link></li>

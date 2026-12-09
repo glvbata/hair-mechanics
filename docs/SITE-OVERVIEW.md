@@ -42,7 +42,7 @@ npm run build  =  optimize-images.mjs  →  vite build  →  prerender.mjs
 
 ---
 
-## 3. Every page that exists (28 public + 2 hidden)
+## 3. Every page that exists (29 public + 2 hidden)
 
 ### Core
 | URL | Purpose |
@@ -63,8 +63,8 @@ npm run build  =  optimize-images.mjs  →  vite build  →  prerender.mjs
 
 Posts cross-link to each other and to service pages.
 
-### Service pages (5) — one search intent each
-`/services/fade` · `/services/beard-trim` · `/services/haircut` · `/services/kids-cut` · `/services/line-up`
+### Service pages (6) — one search intent each
+`/services/fade` · `/services/beard-trim` · `/services/haircut` · `/services/kids-cut` · `/services/line-up` · `/services/womens-cut` (revived 2026-12 for the new stylists; was a 301 to /services/haircut)
 
 ### Local SEO area pages (6)
 `/auburn-barber` · `/kent-barber` · `/federal-way-barber` · `/sumner-barber` · `/puyallup-barber` · `/renton-barber`

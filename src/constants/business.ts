@@ -111,6 +111,9 @@ export const SERVICES: readonly Service[] = [
   { slug: 'kids-cut', name: 'Kids Cut', price: 35, description: 'Patient, friendly cuts for ages 12 and under.' },
   { slug: 'line-up', name: 'Line Up / Trim', price: 20, description: 'Quick touch-up between cuts — clean hairline, neck trim, light styling.' },
   { slug: 'fade', name: 'Fade', price: 40, description: 'Skin, mid, and taper fades with precision blending.' },
+  // Price from the shop's Booksy listing (2026-12-09). Booksy's other prices
+  // run $5 under the ones above — waiting on Glen to say which set is current.
+  { slug: 'womens-cut', name: "Women's Cut", price: 50, description: "Women's haircut with consultation, cut and styling by our stylists." },
 ] as const;
 
 export const getService = (slug: string): Service | undefined =>

@@ -77,6 +77,14 @@ const bookFAQSchema = {
     },
     {
       '@type': 'Question',
+      name: 'Does Hair Mechanics do women\'s haircuts and color?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes. Stylists Kvitoslava and Carolina do women's cuts ($${SERVICES.find((s) => s.slug === 'womens-cut')?.price}), and Carolina also does hair color — call for color pricing.`,
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'Where is Hair Mechanics located?',
       acceptedAnswer: {
         '@type': 'Answer',
