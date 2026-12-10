@@ -13,7 +13,8 @@
     "seo:diff": "node scripts/seo/gsc-diff.mjs",
     "gbp:pull": "node scripts/seo/gbp-pull.mjs",
     "ga4:pull": "node scripts/seo/ga4-pull.mjs",
-    "review-card": "node scripts/make-review-card.mjs"
+    "review-card": "node scripts/make-review-card.mjs",
+    "booking-card": "node scripts/make-booking-card.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

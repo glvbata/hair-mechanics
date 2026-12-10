@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Scissors } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import HeroSection from '../components/HeroSection';
+import BookOnline from '../components/BookOnline';
 import { SITE_URL } from '../constants/business';
 
 const barbers = [
@@ -22,7 +23,27 @@ const barbers = [
     specialties: ['Tapers', 'Skin Fades', 'Modern Styles'],
     image: '/assets/akshat.jpg',
     slug: '/barber/akshat',
-    aspect: 'aspect-[4/3]',
+    aspect: 'aspect-[4/5]',
+    objectPosition: 'object-center',
+  },
+  {
+    name: 'Kvitoslava',
+    title: 'Hair Stylist',
+    bio: 'Originally from Moldova, Kvitoslava cuts both men\'s and women\'s hair. Bring a photo or just describe what you want — from a clean trim to a whole new look, Kvitoslava takes the time to get it right.',
+    specialties: ['Women\'s Cuts', 'Men\'s Cuts'],
+    image: '/assets/kvitoslava.jpg',
+    slug: '/barber/kvitoslava',
+    aspect: 'aspect-[4/5]',
+    objectPosition: 'object-top',
+  },
+  {
+    name: 'Carolina',
+    title: 'Hair Stylist & Colorist',
+    bio: 'Originally from Mexico, Carolina specializes in women\'s cuts and hair color, and cuts men\'s hair too. Patient and great with kids — a good pick for a little one\'s haircut.',
+    specialties: ['Women\'s Cuts', 'Hair Color', 'Men\'s Cuts', 'Kids'],
+    image: '/assets/carolina.jpg',
+    slug: '/barber/carolina',
+    aspect: 'aspect-[4/5]',
     objectPosition: 'object-top',
   },
 ];
@@ -30,13 +51,13 @@ const barbers = [
 const TeamPage = () => (
   <PageLayout
     title="Meet the Team | Hair Mechanics Auburn WA"
-    description="Meet the barbers at Hair Mechanics in Auburn, WA — Glen Celestial and Akshat Rait. Experienced, skilled, and ready to make you look your best."
+    description="Meet the Hair Mechanics team in Auburn, WA: barbers Glen and Akshat, stylists Kvitoslava and Carolina. Men's, women's and kids' cuts, plus hair color."
     canonical={`${SITE_URL}/team`}
   >
     <HeroSection
       eyebrow="Our Team"
       subhead={null}
-      description="Skilled barbers, consistent cuts, and a shop that treats you like a regular — every time."
+      description="Barbers and stylists for men, women and kids — and a shop that treats you like a regular, every time."
       hideCta
     />
 
@@ -88,6 +109,12 @@ const TeamPage = () => (
         </div>
       </div>
     </section>
+
+    <BookOnline
+      placement="team"
+      heading="Book Online"
+      subtext="Pick a service and a time on Booksy — or just walk in."
+    />
   </PageLayout>
 );
 

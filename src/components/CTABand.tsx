@@ -1,7 +1,7 @@
 import { Phone } from 'lucide-react';
 import { ReactNode } from 'react';
-import { handleCall } from '../utils/analytics';
-import { PHONE_DISPLAY } from '../constants/business';
+import { handleCall, trackBookOnlineClick } from '../utils/analytics';
+import { BOOKING_URL, PHONE_DISPLAY } from '../constants/business';
 
 interface CTABandProps {
   heading: ReactNode;
@@ -23,6 +23,17 @@ const CTABand = ({ heading, subtext }: CTABandProps) => (
       >
         <Phone className="h-5 w-5 mr-2" /> {PHONE_DISPLAY}
       </button>
+      <div className="mt-3">
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackBookOnlineClick('cta_band')}
+          className="text-gray-900 hover:text-gray-700 font-medium underline"
+        >
+          Or book online
+        </a>
+      </div>
     </div>
   </section>
 );

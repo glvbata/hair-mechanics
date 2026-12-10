@@ -24,11 +24,6 @@
 # Retired URLs that were once in the sitemap. They used to soft-404 to the
 # homepage; send them (and any links they still have) to the closest live page.
 [[redirects]]
-  from = "/services/womens-cut"
-  to = "/services/haircut"
-  status = 301
-
-[[redirects]]
   from = "/blog/top-mens-haircut-trends-2025"
   to = "/blog/top-mens-haircut-trends-2026"
   status = 301

@@ -14,7 +14,7 @@ React 18 + TypeScript + Vite + Tailwind CSS 3 + React Router v6. Deployed on **N
 | Phone | (206) 399-9288 |
 | Email | Hairmechanicsllc@yahoo.com |
 | Hours | Mon–Fri 10am–8pm, Sat–Sun 8am–8pm |
-| Google Rating | 4.5 ★ (83 reviews) |
+| Google Rating | 4.5 ★ (95 reviews, 2026-12-09) |
 | Barbers | Glen Celestial (Owner), Angel Lara, Michael Nonog |
 
 **Socials:**

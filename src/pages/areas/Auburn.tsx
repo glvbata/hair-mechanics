@@ -75,7 +75,7 @@ const AuburnPage = () => (
           When Auburn locals search for a <strong>haircut near me</strong>, they end up at Hair Mechanics. We're a full-service barbershop on {ADDRESS.street} in central Auburn, WA — close to Highway 167, the Auburn Outlet, and Green River College. Whether you walked over from your apartment or drove in from Kent, Federal Way, Sumner, or Puyallup, you'll find expert barbers, fair pricing, and no appointment hassle.
         </p>
         <p>
-          We specialize in <strong>men's haircuts, fades, beard trims, line-ups, and kids' cuts</strong>. Our barbers know how to handle every hair type — straight, curly, coarse, fine — and we take pride in cutting hair for Auburn's diverse community, including Filipino, Hispanic, Asian, and Black clients who've told us we're the only shop in the area that gets their texture right the first time.
+          We specialize in <strong>men's haircuts, fades, beard trims, line-ups, and kids' cuts</strong> — and our stylists also do <strong>women's cuts and hair color</strong>. Our barbers know how to handle every hair type — straight, curly, coarse, fine — and we take pride in cutting hair for Auburn's diverse community, including Filipino, Hispanic, Asian, and Black clients who've told us we're the only shop in the area that gets their texture right the first time.
         </p>
         <h2>Why Auburn Chooses Hair Mechanics</h2>
         <p>

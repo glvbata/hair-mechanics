@@ -35,7 +35,7 @@ export const HOURS = {
 
 // Google Business ratings — update quarterly from Google profile.
 export const RATING = 4.5;
-export const REVIEWS_COUNT = 83;
+export const REVIEWS_COUNT = 95; // checked on Google Maps 2026-12-09
 
 export const COORDS = { lat: 47.3190759, lng: -122.2289829 } as const;
 
@@ -70,7 +70,20 @@ export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const BARBER_IDS = {
   glen: `${SITE_URL}/barber#person`,
   akshat: `${SITE_URL}/barber/akshat#person`,
+  kvitoslava: `${SITE_URL}/barber/kvitoslava#person`,
+  carolina: `${SITE_URL}/barber/carolina#person`,
 } as const;
+
+/**
+ * Online booking (Booksy).
+ *
+ * Site buttons link straight to Booksy. Printed QR codes point at the branded
+ * /book-online page instead (public/book-online.html), which logs the scan in
+ * GA4 and then forwards to Booksy — so a printed card never goes stale if the
+ * Booksy URL changes. Change the Booksy URL here AND in that file.
+ */
+export const BOOKING_URL = 'https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn';
+export const BOOK_ONLINE_SHORT = 'hairmechanics.net/book-online';
 
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/hairmechanics1997',
@@ -98,6 +111,9 @@ export const SERVICES: readonly Service[] = [
   { slug: 'kids-cut', name: 'Kids Cut', price: 35, description: 'Patient, friendly cuts for ages 12 and under.' },
   { slug: 'line-up', name: 'Line Up / Trim', price: 20, description: 'Quick touch-up between cuts — clean hairline, neck trim, light styling.' },
   { slug: 'fade', name: 'Fade', price: 40, description: 'Skin, mid, and taper fades with precision blending.' },
+  // Price from the shop's Booksy listing (2026-12-09). Booksy's other prices
+  // run $5 under the ones above — waiting on Glen to say which set is current.
+  { slug: 'womens-cut', name: "Women's Cut", price: 50, description: "Women's haircut with consultation, cut and styling by our stylists." },
 ] as const;
 
 export const getService = (slug: string): Service | undefined =>

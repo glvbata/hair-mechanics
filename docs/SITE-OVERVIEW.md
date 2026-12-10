@@ -42,7 +42,7 @@ npm run build  =  optimize-images.mjs  →  vite build  →  prerender.mjs
 
 ---
 
-## 3. Every page that exists (26 public + 2 hidden)
+## 3. Every page that exists (29 public + 2 hidden)
 
 ### Core
 | URL | Purpose |
@@ -50,7 +50,7 @@ npm run build  =  optimize-images.mjs  →  vite build  →  prerender.mjs
 | `/` | Homepage — hero, about, services + FAQ accordion, reviews, contact/map |
 | `/gallery` | 76-photo masonry gallery with lightbox |
 | `/book` | Google Ads landing page (sticky CTA) |
-| `/team`, `/barber`, `/barber/akshat` | Team page + individual barber profiles (Person schema) |
+| `/team`, `/barber`, `/barber/akshat`, `/barber/kvitoslava`, `/barber/carolina` | Team page + individual barber/stylist profiles (Person schema) |
 | `/blog` | Blog index |
 
 ### Blog posts (6 live)
@@ -63,8 +63,8 @@ npm run build  =  optimize-images.mjs  →  vite build  →  prerender.mjs
 
 Posts cross-link to each other and to service pages.
 
-### Service pages (5) — one search intent each
-`/services/fade` · `/services/beard-trim` · `/services/haircut` · `/services/kids-cut` · `/services/line-up`
+### Service pages (6) — one search intent each
+`/services/fade` · `/services/beard-trim` · `/services/haircut` · `/services/kids-cut` · `/services/line-up` · `/services/womens-cut` (revived 2026-12 for the new stylists; was a 301 to /services/haircut)
 
 ### Local SEO area pages (6)
 `/auburn-barber` · `/kent-barber` · `/federal-way-barber` · `/sumner-barber` · `/puyallup-barber` · `/renton-barber`
@@ -75,6 +75,7 @@ Posts cross-link to each other and to service pages.
 
 ### Utility
 - `/review` — static page (`public/review/index.html`) behind the review QR code. Fires a GA4 `review_click`, then self-redirects to the Google review form in ~2s. Static-page-instead-of-301 on purpose: a 301 was invisible to analytics.
+- `/book-online` — same idea for online booking (`public/book-online.html`, a file so there's no slash redirect). Behind the Booksy QR code; fires `booking_click` then forwards to Booksy in ~1s. Generator: `npm run booking-card` → `public/assets/booksy-qr.{png,svg}` + printable `docs/booking-card.html`. Site buttons skip this page and link straight to Booksy (`BOOKING_URL` in `src/constants/business.ts`).
 - `*` → 404 page
 
 ### Hidden (noindex, blocked in robots.txt, not in sitemap)
@@ -145,6 +146,7 @@ Loaded via gtag.js in `index.html`. Custom events (`src/utils/analytics.ts`):
 | `sms_click` | "Text to Book" |
 | `get_directions` | Directions link |
 | `review_click` | Any review link, including the `/review` QR page |
+| `booking_click` | Any "Book online" link (Booksy), with `source` = which button, or `qr` from the `/book-online` page |
 | `gallery_image_view` | Lightbox open (with image index) |
 | `social_click` | Footer social links (with platform) |
 

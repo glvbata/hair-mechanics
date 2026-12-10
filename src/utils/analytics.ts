@@ -25,6 +25,9 @@ export const handleCall = () => {
 export const trackSMSClick = () => track('sms_click', { method: 'sms' });
 export const trackDirectionsClick = () => track('get_directions', { method: 'google_maps' });
 export const trackReviewClick = () => track('review_click', { method: 'google' });
+/** `placement` says which button sent them (book_hero, team, cta_band…). */
+export const trackBookOnlineClick = (placement: string) =>
+  track('booking_click', { method: 'booksy', source: placement });
 export const trackGalleryView = (imageIndex: number) =>
   track('gallery_image_view', { image_index: String(imageIndex) });
 export const trackSocialClick = (platform: string) =>
