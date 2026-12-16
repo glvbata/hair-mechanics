@@ -8,8 +8,9 @@
  * Pulls (current 28 days vs the prior 28 days):
  *   - Visitors, new visitors, sessions, page views
  *   - Conversion events fired by src/utils/analytics.ts:
- *     phone_call, sms_click, get_directions, review_click
+ *     phone_call, booking_click, sms_click, get_directions, review_click
  *   - Traffic by channel (organic / direct / referral / social)
+ *   - Visits + conversions from AI answer engines (ChatGPT, Perplexity, …)
  *
  * Outputs to docs/seo-reports/<today>/:
  *   - ga4-summary.json  (machine-readable, used by the client report page)
@@ -38,12 +39,21 @@ const REPORT_DIR = 'docs/seo-reports';
 
 // Custom conversion events fired in src/utils/analytics.ts. These are the
 // numbers Glen actually cares about — the website driving real contact.
-const CONVERSION_EVENTS = ['phone_call', 'sms_click', 'get_directions', 'review_click'];
+const CONVERSION_EVENTS = ['phone_call', 'booking_click', 'sms_click', 'get_directions', 'review_click'];
 const EVENT_LABELS = {
   phone_call: 'Phone calls',
+  booking_click: 'Online booking clicks (Booksy)',
   sms_click: 'Text-message clicks',
   get_directions: 'Directions requests',
   review_click: 'Review-link clicks',
+};
+
+// Visits sent by AI answer engines. GA4 lumps these into "Referral", so we
+// match them by session source instead. ChatGPT tags its links
+// utm_source=chatgpt.com; the others show up as their domain.
+const AI_SOURCE_REGEX = 'chatgpt|openai|perplexity|copilot|gemini\\.google|claude\\.ai|meta\\.ai|you\\.com|deepseek';
+const aiSourceFilter = {
+  filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'PARTIAL_REGEXP', value: AI_SOURCE_REGEX, caseSensitive: false } },
 };
 
 async function authedToken() {
@@ -221,6 +231,40 @@ async function main() {
     attribution[bucket].byEvent[event] = (attribution[bucket].byEvent[event] || 0) + count;
   }
 
+  // 5. AI answer engines — sessions per AI source (both windows) and the
+  //    conversions those sessions produced (current window).
+  const aiSessions = async (range) =>
+    (await runReport(auth, propertyId, {
+      dateRanges: [range],
+      dimensions: [{ name: 'sessionSource' }],
+      metrics: [{ name: 'sessions' }],
+      dimensionFilter: aiSourceFilter,
+    })).rows || [];
+  const aiCurRows = await aiSessions(WINDOWS.current);
+  const aiPrevRows = await aiSessions(WINDOWS.previous);
+  const aiConvRes = await runReport(auth, propertyId, {
+    dateRanges: [WINDOWS.current],
+    dimensions: [{ name: 'sessionSource' }, { name: 'eventName' }],
+    metrics: [{ name: 'eventCount' }],
+    dimensionFilter: {
+      andGroup: {
+        expressions: [
+          aiSourceFilter,
+          { filter: { fieldName: 'eventName', inListFilter: { values: CONVERSION_EVENTS } } },
+        ],
+      },
+    },
+  });
+  const sum = (rows) => rows.reduce((n, r) => n + Number(r.metricValues?.[0]?.value || 0), 0);
+  const aiTraffic = {
+    sessions: { current: sum(aiCurRows), previous: sum(aiPrevRows) },
+    bySource: aiCurRows.map((r) => ({
+      source: r.dimensionValues?.[0]?.value || 'unknown',
+      sessions: Number(r.metricValues?.[0]?.value || 0),
+    })),
+    conversions: sum(aiConvRes.rows || []),
+  };
+
   const result = {
     property: info.property,
     displayName: info.displayName,
@@ -230,6 +274,7 @@ async function main() {
     events: eventCounts,
     channels: channelRows,
     attribution,
+    aiTraffic,
   };
 
   const stamp = new Date().toISOString().slice(0, 10);
@@ -294,6 +339,21 @@ function toMarkdown(r) {
     lines.push(`| Paid ads | ${calls('ads')} | ${a.ads.total} |`);
     lines.push(`| Other (direct, social, etc.) | ${calls('other')} | ${a.other.total} |`);
     lines.push('\n_Add your monthly ad spend to compute cost-per-call from ads._');
+  }
+
+  // AI answer engines — are ChatGPT, Perplexity, Copilot, Gemini sending people?
+  if (r.aiTraffic) {
+    const ai = r.aiTraffic;
+    const d = pctDelta(ai.sessions.current, ai.sessions.previous);
+    lines.push('\n## AI answer engines (ChatGPT, Perplexity, Copilot, Gemini…)');
+    lines.push(`Visits from AI: **${ai.sessions.current}** last 28d vs ${ai.sessions.previous} prior (${d >= 0 ? '+' : ''}${d}%) · conversions from those visits: **${ai.conversions}**\n`);
+    if (ai.bySource.length) {
+      lines.push('| AI source | Sessions |');
+      lines.push('|---|---:|');
+      for (const s of ai.bySource) lines.push(`| ${s.source} | ${s.sessions} |`);
+    } else {
+      lines.push('_No AI-referred visits yet. This is the number to watch as the AI-search work lands._');
+    }
   }
 
   return lines.join('\n');
