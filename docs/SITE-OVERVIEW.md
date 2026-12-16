@@ -106,12 +106,14 @@ Posts cross-link to each other and to service pages.
 ### 5c. Structured data (JSON-LD) — the machine-readable layer
 | Schema | Where | Notes |
 |---|---|---|
-| `BarberShop` | `index.html` (every page) | NAP, geo, hours, price range, services catalog with prices, socials. Declared once with stable `@id` (`/#business`) |
+| `BarberShop` | `index.html` (every page) | NAP, geo, hours, price range, services catalog with prices, socials + Booksy (`sameAs`), Booksy "book online" `ReserveAction`, `amenityFeature` (parking, accessible, walk-ins), payment methods. Declared once with stable `@id` (`/#business`) |
 | `Service` | Each service page (`ServiceSchema.tsx`) | References the business `@id` instead of re-declaring it |
 | `FAQPage` | Services component | **One per URL** — we learned the hard way that two FAQPage schemas on one page = "invalid items" in Search Console |
 | `Person` | Barber profile pages | Stable `@id`s per barber |
 
 Key design decision (documented in `business.ts`): **one consolidated business entity** that all other schema references — multiple disconnected copies of the business dilute the entity for both Google and LLM answer engines.
+
+**AI search (2026-12-15):** AI answer engines name the few businesses they can describe confidently and quote short factual answers. So the same facts appear three ways: in the schema above, in the homepage FAQ (answer-first: prices, booking, hours, women's/kids, payment, parking, access, built from `business.ts`), and in the Contact "good to know" chips. When a fact changes, change all three (prices and hours update on their own via `business.ts`). `npm run ga4:pull` reports visits and conversions from AI engines (ChatGPT, Perplexity, Copilot, Gemini) as their own section. Off-site, ChatGPT/Copilot lean on Bing's index (Bing Webmaster Tools, Bing Places) and Siri on Apple Business Connect.
 
 ### 5d. Sitemap & robots
 - `public/sitemap.xml` — all 26 public URLs
