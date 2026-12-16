@@ -73,7 +73,7 @@
       "url": "https://hairmechanics.net",
       "telephone": "+1-206-399-9288",
       "priceRange": "$$",
-      "paymentAccepted": "Cash, Credit Card, Debit Card",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, Apple Pay, Google Pay",
       "currenciesAccepted": "USD",
       "hasMap": "https://www.google.com/maps/place/Hair+Mechanics+LLC",
       "address": {
@@ -107,7 +107,26 @@
         "https://www.instagram.com/hairmechanics1997",
         "https://www.facebook.com/hairmechanics1997",
         "https://www.tiktok.com/@glencelestial",
-        "https://www.google.com/maps/place/Hair+Mechanics+LLC"
+        "https://www.google.com/maps/place/Hair+Mechanics+LLC",
+        "https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Book an appointment online",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": { "@type": "Reservation", "name": "Haircut appointment" }
+      },
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Wheelchair-accessible entrance", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Walk-ins welcome", "value": true }
       ],
       "areaServed": [
         { "@type": "City", "name": "Auburn", "addressRegion": "WA" },

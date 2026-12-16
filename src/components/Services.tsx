@@ -2,7 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { useScrollAnimation } from '../utils/useScrollAnimation';
-import { getService } from '../constants/business';
+import { getService, HOURS, PHONE_DISPLAY } from '../constants/business';
+
+const price = (slug: string) => `$${getService(slug)?.price}`;
 
 // Homepage service cards — price comes from business.ts SERVICES; `includes`
 // and short descriptions stay local to this component.
@@ -38,14 +40,34 @@ const SERVICE_CARDS: readonly {
   },
 ];
 
+// Answer-first FAQ. AI answer engines (Google AI Overviews, ChatGPT, Perplexity)
+// quote short, factual Q&As like these, so each answer leads with the fact.
+// Prices and hours come from business.ts so they can't drift from the rest of
+// the site. Keep exactly one FAQPage schema per URL (this one).
 const FAQ = [
   {
-    question: "How often should I get a haircut?",
-    answer: "For most styles, we recommend every 3-4 weeks to maintain the shape and look. However, this can vary based on your hair type and desired style."
+    question: "How much is a haircut at Hair Mechanics?",
+    answer: `A haircut is ${price('haircut')} and a fade is ${price('fade')}. Haircut & beard is ${price('beard-trim')}, a women's cut is ${price('womens-cut')}, a kids cut (12 and under) is ${price('kids-cut')}, and a line up / trim is ${price('line-up')}.`
   },
   {
     question: "Do you take walk-ins?",
     answer: "Yes! Both walk-ins and appointments are welcome. While we do our best to accommodate everyone, we recommend booking an appointment to ensure availability and minimize wait times."
+  },
+  {
+    question: "How do I book an appointment?",
+    answer: `Book online any time on Booksy, call or text ${PHONE_DISPLAY}, or just walk in.`
+  },
+  {
+    question: "What are your hours?",
+    answer: `We're open 7 days a week: ${HOURS.weekday} and ${HOURS.weekend}.`
+  },
+  {
+    question: "Do you cut women's and kids' hair?",
+    answer: `Yes. Our stylists do women's cuts (${price('womens-cut')}), and kids 12 and under get a kids cut (${price('kids-cut')}).`
+  },
+  {
+    question: "How often should I get a haircut?",
+    answer: "For most styles, we recommend every 3-4 weeks to maintain the shape and look. However, this can vary based on your hair type and desired style."
   },
   {
     question: "What payment methods do you accept?",

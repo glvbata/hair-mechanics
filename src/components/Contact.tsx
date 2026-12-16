@@ -1,7 +1,18 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from 'lucide-react';
-import { trackDirectionsClick, trackReviewClick } from '../utils/analytics';
-import { ADDRESS, EMAIL, HOURS, PHONE_DISPLAY, SOCIAL } from '../constants/business';
+import { MapPin, Phone, Mail, Clock, CalendarCheck, Instagram, Facebook } from 'lucide-react';
+import { trackBookOnlineClick, trackDirectionsClick, trackReviewClick } from '../utils/analytics';
+import { ADDRESS, BOOKING_URL, EMAIL, HOURS, PHONE_DISPLAY, SOCIAL } from '../constants/business';
+
+// At-a-glance facts next to the address. AI answer engines and people both
+// look for these before picking a shop. Same facts as the FAQ and the
+// amenityFeature / paymentAccepted fields in the index.html schema.
+const GOOD_TO_KNOW = [
+  'Open 7 days',
+  'Walk-ins welcome',
+  'Free parking',
+  'Cards, cash, Apple Pay & Google Pay',
+  'Wheelchair accessible',
+];
 
 const Contact = () => {
   return (
@@ -38,7 +49,27 @@ const Contact = () => {
                   <p>Weekends: {HOURS.weekend.replace('Sat–Sun ', '')}</p>
                 </div>
               </div>
+              <div className="flex items-center">
+                <CalendarCheck className="h-6 w-6 text-gold-500 mr-4" />
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-500 hover:text-gold-400 underline underline-offset-4"
+                  onClick={() => trackBookOnlineClick('contact')}
+                >
+                  Book online on Booksy
+                </a>
+              </div>
             </div>
+
+            <ul className="flex flex-wrap gap-2 mt-6" aria-label="Good to know">
+              {GOOD_TO_KNOW.map((fact) => (
+                <li key={fact} className="text-xs text-gray-300 bg-dark-700 px-3 py-1 rounded-full">
+                  {fact}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex space-x-4 mt-8">
               <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-gold-500" aria-label="Follow us on Instagram">

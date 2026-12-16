@@ -80,7 +80,8 @@ export const BARBER_IDS = {
  * Site buttons link straight to Booksy. Printed QR codes point at the branded
  * /book-online page instead (public/book-online.html), which logs the scan in
  * GA4 and then forwards to Booksy — so a printed card never goes stale if the
- * Booksy URL changes. Change the Booksy URL here AND in that file.
+ * Booksy URL changes. Change the Booksy URL here, in that file, AND in the
+ * index.html business schema (sameAs + potentialAction).
  */
 export const BOOKING_URL = 'https://booksy.com/en-us/1704308_hair-mechanics_barber-shop_39184_auburn';
 export const BOOK_ONLINE_SHORT = 'hairmechanics.net/book-online';
