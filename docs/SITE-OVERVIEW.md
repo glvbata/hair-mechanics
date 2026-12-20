@@ -81,6 +81,7 @@ Posts cross-link to each other and to service pages.
 ### Hidden (noindex, blocked in robots.txt, not in sitemap)
 - `/_internal/seo` — SEO dashboard; renders the reports in `docs/seo-reports/` visually
 - `/_internal/client-report` — shareable plain-English performance report for Glen
+- `/_internal/glen.html` — Glen's questionnaire, a static Netlify Form (`glen-questions`, file `public/_internal/glen.html`). Every field is in the static HTML so Netlify registers it; Forms must stay enabled on the Netlify project. Answers autosave in Glen's browser and each Send posts everything so far (newest wins). Read submissions in Netlify → Forms.
 
 ---
 
